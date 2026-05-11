@@ -1,0 +1,31 @@
+{
+  "id": 1,
+  "vhNo": "TN41AB1234",
+  "model": "Ashok Leyland",
+  "driverName": "Ravi",
+  "date": "07/05/2026",
+
+  "trips": [
+    {
+      "location": "Chennai",
+      "km": 120,
+      "travelTime": "3 Hours",
+      "stopTime": "20 Min",
+      "remarks": "Delivered"
+    },
+    {
+      "location": "Madurai",
+      "km": 80,
+      "travelTime": "2 Hours",
+      "stopTime": "15 Min",
+      "remarks": "Loading"
+    },
+    {
+      "location": "Trichy",
+      "km": 60,
+      "travelTime": "1 Hour",
+      "stopTime": "10 Min",
+      "remarks": "Unloading"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Trip Form</title>
+</head>
+<body>
+
+<h2>Trip Entry Form</h2>
+
+<form id="tripForm">
+  <input type="text" id="location" placeholder="Location" required><br><br>
+  <input type="number" id="km" placeholder="KM"><br><br>
+  <input type="text" id="travelTime" placeholder="Travel Time"><br><br>
+  <input type="text" id="stopTime" placeholder="Stop Time"><br><br>
+  <input type="text" id="remarks" placeholder="Remarks"><br><br>
+
+  <button type="submit">Save</button>
+</form>
+
+<br>
+<button onclick="downloadExcel()">Download Excel</button>
+
+<script>
+  document.getElementById("tripForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const data = {
+      location: document.getElementById("location").value,
+      km: document.getElementById("km").value,
+      travelTime: document.getElementById("travelTime").value,
+      stopTime: document.getElementById("stopTime").value,
+      remarks: document.getElementById("remarks").value,
+    };
+
+    await fetch("/add", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+    alert("Data saved!");
+  });
+
+  function downloadExcel() {
+    window.location.href = "/download";
+  }
+</script>
+
+</body>
+</html>
